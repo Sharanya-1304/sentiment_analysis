@@ -1,0 +1,25 @@
+from textblob import TextBlob
+
+print("=== Sentiment Analysis Program ===\n")
+
+# Step 1: Get user input
+text = input("Enter a sentence or review: ")
+
+# Step 2: Create a TextBlob object
+analysis = TextBlob(text)
+
+# Step 3: Get polarity score
+polarity = analysis.sentiment.polarity
+
+# Step 4: Determine sentiment category
+if polarity > 0:
+    sentiment = "Positive 😀"
+elif polarity == 0:
+    sentiment = "Neutral 😐"
+else:
+    sentiment = "Negative 😞"
+
+# Step 5: Display result
+print("\nYour Text:", text)
+print("Polarity Score:", polarity)
+print("Sentiment:", sentiment)
